@@ -1,55 +1,22 @@
-console.log("JavaScript Connected Successfully!");
+const theme = document.querySelector("#theme-toggle");
+const filter = document.querySelector("input");
+const cards = document.querySelectorAll("article");
+const result = document.querySelector('[role="status"]');
 
-const themeButton = document.getElementById("theme-toggle");
+theme.addEventListener("click", () => {
+  const dark = document.body.classList.toggle("dark");
+  theme.textContent = dark ? "Light mode" : "Dark mode";
+});
 
-const searchInput = document.querySelector(".search-input");
-
-const productCards = document.querySelectorAll(".box");
-
-const seeMoreLinks = document.querySelectorAll(".box-content p");
-
-const heroMessage = document.getElementById("hero-message");
-
-console.log(themeButton);
-
-themeButton.addEventListener("click", function () {
-  document.body.classList.toggle("dark-mode");
-
-  if (document.body.classList.contains("dark-mode")) {
-    themeButton.textContent = "☀️ Light";
-  } else {
-    themeButton.textContent = "🌙 Dark";
+function filterCategories() {
+  const query = filter.value.trim().toLowerCase();
+  let count = 0;
+  for (const card of cards) {
+    card.hidden = !card.textContent.toLowerCase().includes(query);
+    if (!card.hidden) count++;
   }
-});
+  result.textContent = count ? "Categories shown: " + count : "No matches. Try another category.";
+}
 
-searchInput.addEventListener("input", function () {
-  const searchText = searchInput.value.toLowerCase();
-
-  productCards.forEach(function (card) {
-    const productName = card.dataset.name;
-
-    if (productName.includes(searchText)) {
-      card.style.display = "block";
-    } else {
-      card.style.display = "none";
-    }
-  });
-});
-
-seeMoreLinks.forEach(function (link) {
-  link.addEventListener("click", function () {
-    alert("Coming Soon!");
-  });
-});
-
-const heroMessages = [
-  "🔥 Flat 50% OFF on Best Sellers!",
-  "⚡ Lightning Deals Ending Soon!",
-  "🚚 Free Delivery on Eligible Orders!",
-  "🎉 New Arrivals Just Dropped!",
-  "💥 Shop Today's Biggest Discounts!",
-];
-
-const randomIndex = Math.floor(Math.random() * heroMessages.length);
-
-heroMessage.textContent = heroMessages[randomIndex];
+filter.addEventListener("input", filterCategories);
+filterCategories();
